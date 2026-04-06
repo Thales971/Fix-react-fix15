@@ -1,0 +1,349 @@
+:global(*) {
+    box-sizing: border-box;
+}
+
+:global(body) {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.22), transparent 30%),
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.18), transparent 26%),
+        linear-gradient(160deg, #050816 0%, #0b1120 48%, #070b14 100%);
+    color: #e2e8f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:global(#root) {
+    min-height: 100vh;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    text-align: left;
+    border: 0;
+    display: block;
+}
+
+.appShell {
+    position: relative;
+    width: min(1120px, calc(100% - 24px));
+    margin: 24px auto 40px;
+    padding: 28px;
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(8, 11, 20, 0.72);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 30px 80px rgba(2, 6, 23, 0.45);
+    overflow: hidden;
+}
+
+.appShell::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(96, 165, 250, 0.18), transparent 26%),
+        radial-gradient(circle at 88% 10%, rgba(34, 197, 94, 0.12), transparent 28%);
+    pointer-events: none;
+}
+
+.appHeader,
+.appControls,
+.appPanel {
+    position: relative;
+    z-index: 1;
+}
+
+.appHeader {
+    margin-bottom: 20px;
+}
+
+.appCopy {
+    max-width: 72ch;
+}
+
+.appKicker {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(148, 163, 184, 0.8);
+}
+
+.appTitle {
+    margin: 0;
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    color: #f8fafc;
+}
+
+.appDescription {
+    margin-top: 14px;
+    max-width: 58ch;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(226, 232, 240, 0.78);
+}
+
+.appMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.appChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.55rem 0.82rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 0.85rem;
+}
+
+.appControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: end;
+    justify-content: space-between;
+    padding: 18px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.appSelectGroup {
+    flex: 1 1 420px;
+    min-width: min(100%, 420px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.appLabel {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(226, 232, 240, 0.68);
+}
+
+.appSelect {
+    appearance: none;
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(15, 23, 42, 0.86);
+    color: #f8fafc;
+    outline: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.appSelect:hover {
+    transform: translateY(-1px);
+}
+
+.appSelect:focus {
+    border-color: rgba(96, 165, 250, 0.85);
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18);
+}
+
+.appSelect option {
+    color: #0f172a;
+}
+
+.appActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.appButton {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+    color: #fff;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        opacity 0.18s ease;
+}
+
+.appButton:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+
+.appButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.appPanel {
+    margin-top: 18px;
+    padding: 24px;
+    border-radius: 28px;
+    background: rgba(248, 250, 252, 0.96);
+    color: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.28);
+    animation: panelEnter 0.25s ease-out;
+}
+
+.appPanelHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.appPanelKicker {
+    margin: 0 0 8px;
+    font-size: 0.76rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.appPanelTitle {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: #0f172a;
+}
+
+.appStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.06);
+    color: #334155;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.appPanel h1,
+.appPanel h2,
+.appPanel p,
+.appPanel li,
+.appPanel label {
+    color: inherit;
+}
+
+.appPanel h1,
+.appPanel h2,
+.appPanel p,
+.appPanel ul {
+    margin-top: 0;
+}
+
+.appPanel ul {
+    padding-left: 1.2rem;
+}
+
+.appPanel button,
+.appPanel input,
+.appPanel select,
+.appPanel textarea {
+    font: inherit;
+}
+
+.appPanel button {
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    background: #0f172a;
+    color: #fff;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        opacity 0.18s ease;
+}
+
+.appPanel button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.16);
+}
+
+.appPanel input,
+.appPanel select,
+.appPanel textarea {
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: #fff;
+    color: #0f172a;
+    padding: 0.7rem 0.9rem;
+    outline: none;
+}
+
+.appPanel input:focus,
+.appPanel select:focus,
+.appPanel textarea:focus {
+    border-color: rgba(59, 130, 246, 0.75);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.appPanel a {
+    color: #2563eb;
+}
+
+@keyframes panelEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 720px) {
+    .appShell {
+        width: calc(100% - 16px);
+        margin: 8px auto 24px;
+        padding: 18px;
+        border-radius: 24px;
+    }
+
+    .appControls {
+        padding: 14px;
+    }
+
+    .appPanel {
+        padding: 18px;
+    }
+
+    .appActions {
+        width: 100%;
+    }
+
+    .appButton {
+        flex: 1 1 0;
+    }
+
+    .appStatus {
+        width: 100%;
+        justify-content: center;
+    }
+}
