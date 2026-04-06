@@ -62,12 +62,16 @@ O projeto foi desenhado para facilitar a revisão e visualização individual de
 1. Certifique-se de que o **Node.js** está instalado em sua máquina.
 2. Navegue até o diretório do projeto: `cd fix-app`
 3. Instale todas as dependências:
+
     ```bash
     npm install
     ```
+
 4. Inicie o servidor de desenvolvimento:
+
     ```bash
     npm run dev
     ```
+
 5. Acesse o IP/localhost exibido no terminal num navegador. Use o seletor na tela para navegar pelas
    15 atividades resolvidos!
